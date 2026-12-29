@@ -38,32 +38,41 @@ export default function NotesPage() {
 
   // Ye raha apna Supabase se data uthane wala function
   const handleDownload = async (code: string, unit: number) => {
-    setDownloadingUnit(unit); 
-    try {
-      const { data, error } = await supabase
-        .from('subject_notes')
-        .select('file_url')
-        .eq('subject_code', code)
-        .eq('unit_number', unit)
-        .single();
+  setDownloadingUnit(unit);
+  // Click ke turant baad blank tab khol (await se pehle, taaki Safari block na kare)
+  const newTab = window.open('', '_blank');
 
-      if (error) {
-        console.error("Supabase Error Details:", error);
-        throw error;
-      }
+  try {
+    const { data, error } = await supabase
+      .from('subject_notes')
+      .select('file_url')
+      .eq('subject_code', code)
+      .eq('unit_number', unit)
+      .single();
 
-      if (data && data.file_url) {
-        window.open(data.file_url, '_blank'); 
-      } else {
-        alert("The requested document is currently unavailable. Please check back later.");
-      }
-    } catch (error) {
-      console.error("Fetch execution failed:", error);
-      alert("Failed to retrieve the document. Ensure the file exists in the repository.");
-    } finally {
-      setDownloadingUnit(null); 
+    if (error) {
+      console.error("Supabase Error Details:", error);
+      throw error;
     }
-  };
+
+    if (data && data.file_url) {
+      if (newTab) {
+        newTab.location.href = data.file_url;
+      } else {
+        window.location.href = data.file_url;
+      }
+    } else {
+      if (newTab) newTab.close();
+      alert("The requested document is currently unavailable. Please check back later.");
+    }
+  } catch (error) {
+    if (newTab) newTab.close();
+    console.error("Fetch execution failed:", error);
+    alert("Failed to retrieve the document. Ensure the file exists in the repository.");
+  } finally {
+    setDownloadingUnit(null);
+  }
+};
   return (
     <div className="bg-[#f8fafc] min-h-screen w-full relative">
       <div className="p-6 md:p-8 max-w-7xl mx-auto w-full">

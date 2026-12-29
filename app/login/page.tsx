@@ -94,7 +94,7 @@ export default function LoginPage() {
                   <input 
                     type="text" 
                     required
-                    placeholder="e.g. sanya Sohgaura" 
+                    placeholder="e.g. Sanya Chaturvedi" 
                     className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all font-bold text-slate-800 placeholder-gray-400"
                   />
                 </div>

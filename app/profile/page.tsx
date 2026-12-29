@@ -47,7 +47,7 @@ export default function ProfilePage() {
               <div className="w-24 h-24 rounded-full bg-[#1e1b4b] text-white flex items-center justify-center text-3xl font-extrabold shadow-lg mb-4 ring-4 ring-indigo-50">
                 S
               </div>
-              <h2 className="text-xl font-extrabold text-[#1e1b4b]">sanya Sohgaura</h2>
+              <h2 className="text-xl font-extrabold text-[#1e1b4b]">Sanya Chaturvedi</h2>
               <p className="text-xs font-bold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mt-2 uppercase tracking-wider">
                 Student
               </p>
@@ -92,7 +92,7 @@ export default function ProfilePage() {
                     <label className="block text-xs font-extrabold text-slate-700 uppercase tracking-wider mb-2">Full Name</label>
                     <div className="relative group">
                       <User size={16} className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
-                      <input type="text" defaultValue="sanya Sohgaura" className="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-bold text-slate-800" />
+                      <input type="text" defaultValue="Sanya Chaturvedi" className="w-full pl-11 pr-4 py-3 rounded-xl bg-gray-50 border border-gray-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/30 font-bold text-slate-800" />
                     </div>
                   </div>
                   
